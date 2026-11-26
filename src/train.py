@@ -106,6 +106,8 @@ def run(save: bool = True) -> dict:
         test[config] = {}
         cv[config] = {}
         for key, model in _make_models().items():
+            # Fit on DataFrames so the models carry feature names; app.py then
+            # predicts on named frames without sklearn warnings.
             model.fit(tr, y.loc[train_idx])
             models[config][key] = model
             validation[config][key] = _scores(model, va, y.loc[val_idx])
