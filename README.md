@@ -19,12 +19,12 @@ semester 3.
 
 ### Anggota Kelompok 1
 
-| No | Nama | NIM | Peran |
+| No | Nama | NIM | Kontribusi Utama |
 |---|---|---|---|
-| 1 | Farhan Baihaqi | 2504130082 | Ketua Kelompok & Lead Developer |
-| 2 | M. Tamma Aqlika | 2504130021 | Data Analyst & Model Evaluator |
-| 3 | Irfan Ariama | 2504130025 | Frontend Engineer & UI Designer |
-| 4 | M. Rais Al Mubarak | 2504130145 | Documentation & Quality Assurance |
+| 1 | Farhan Baihaqi | 2504130082 | Ketua Kelompok — Lead Developer: arsitektur aplikasi, pipeline model, dan integrasi sistem |
+| 2 | M. Tamma Aqlika | 2504130021 | Co-Developer: pengolahan dataset, pelatihan dan evaluasi model |
+| 3 | Irfan Ariama | 2504130025 | Support — penyusunan laporan akhir dan presentasi |
+| 4 | M. Rais Al Mubarak | 2504130145 | Support — penyusunan laporan akhir dan presentasi |
 
 ---
 
