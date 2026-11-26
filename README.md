@@ -21,7 +21,7 @@ semester 3.
 
 | No | Nama | NIM | Kontribusi Utama |
 |---|---|---|---|
-| 1 | Farhan Baihaqi | 2504130082 | Ketua Kelompok — Lead Developer: arsitektur aplikasi, pipeline model, dan integrasi sistem |
+| 1 | Farhan Baihaqi | 2504130082 | Developer : arsitektur aplikasi, pipeline model, dan integrasi sistem |
 | 2 | M. Tamma Aqlika | 2504130021 | Co-Developer: pengolahan dataset, pelatihan dan evaluasi model |
 | 3 | Irfan Ariama | 2504130025 | Support — penyusunan laporan akhir dan presentasi |
 | 4 | M. Rais Al Mubarak | 2504130145 | Support — penyusunan laporan akhir dan presentasi |
