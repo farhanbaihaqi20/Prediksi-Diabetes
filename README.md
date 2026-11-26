@@ -1,18 +1,65 @@
 # Prediksi Diabetes — Decision Tree vs Random Forest
 
-Tugas Akhir mata kuliah **Matematika Diskrit**. Aplikasi Streamlit yang
-memprediksi risiko diabetes dari data pasien dan membandingkan dua algoritma:
+Aplikasi web yang memprediksi risiko diabetes berdasarkan data pemeriksaan
+pasien, sekaligus membandingkan performa dua algoritma klasifikasi:
 **Decision Tree** dan **Random Forest**.
 
-Tidak ada data sintetis atau nilai karangan pada proyek ini.
+Proyek ini dibuat untuk memenuhi **tugas akhir mata kuliah Matematika Diskrit**
+semester 3.
+
+---
+
+## Informasi Akademik
+
+| | |
+|---|---|
+| **Mata Kuliah** | Matematika Diskrit |
+| **Dosen Pengampu** | Dr. Alamsyah, S.Si., M.Kom. |
+| **Tahun Akademik** | 2026/2027 — Semester 3 |
+
+### Anggota Kelompok 1
+
+| No | Nama | NIM | Peran |
+|---|---|---|---|
+| 1 | Farhan Baihaqi | 2504130082 | Ketua Kelompok & Lead Developer |
+| 2 | M. Tamma Aqlika | 2504130021 | Data Analyst & Model Evaluator |
+| 3 | Irfan Ariama | 2504130025 | Frontend Engineer & UI Designer |
+| 4 | M. Rais Al Mubarak | 2504130145 | Documentation & Quality Assurance |
+
+---
+
+## Latar Belakang
+
+Dataset Pima Indians Diabetes berisi 768 catatan pemeriksaan pasien perempuan
+dengan 8 indikator medis dan satu label apakah pasien mengidap diabetes. Ada dua
+masalah klasik pada data ini:
+
+1. **Kelas tidak seimbang** — hanya 35% pasien berlabel Diabetik.
+2. **Nilai 0 sebagai data hilang** — beberapa kolom memakai angka 0 untuk
+   menandai pemeriksaan yang tidak dilakukan, sehingga tidak bisa dibiarkan
+   dihitung sebagai nilai nyata.
+
+Proyek ini membandingkan Decision Tree (model yang mudah dijelaskan dan
+divisualisasikan) dengan Random Forest (gabungan ratusan pohon yang biasanya
+lebih stabil), lalu memilih konfigurasi fitur terbaik secara terukur.
 
 ## Dataset
 
 **Pima Indians Diabetes Database** — <https://www.kaggle.com/datasets/mragpavank/diabetes>
 
 - 768 baris pasien, 8 fitur, 1 label (`Outcome`).
-- 268 Diabetik (35%), 500 Non-Diabetik (65%) — kelas tidak seimbang, karena itu
-  F1-Score dilaporkan bersama Accuracy.
+- 268 Diabetik (35%), 500 Non-Diabetik (65%).
+- Tidak ada data sintetis atau nilai karangan di proyek ini.
+
+## Alur Aplikasi
+
+Aplikasi terdiri dari tiga tab:
+
+| Tab | Isi |
+|---|---|
+| **Prediksi** | Input data pasien; kedua model memprediksi berdampingan, lengkap dengan probabilitas dan jalur keputusan pohon |
+| **Evaluasi Model** | Confusion matrix, classification report, feature importance, dan struktur pohon |
+| **Data & Metode** | Ringkasan dataset, audit nilai 0, serta tahapan pengolahan data |
 
 ## Struktur Folder
 
@@ -36,14 +83,54 @@ projectakhir/
 │   ├── model_store.py         # memuat & memverifikasi artefak
 │   ├── ui_components.py       # label bahasa Indonesia, kartu hasil
 │   └── tabs/                  # prediksi.py, evaluasi.py, data_metode.py
-├── tests/                     # 38 tes (pytest)
-└── docs/superpowers/          # design doc & implementation plan
+├── tests/                     # 39 tes (pytest)
+└── docs/                      # dokumen perancangan dan rencana pengerjaan
 ```
+
+## Catatan Metodologi
+
+- **Nilai 0 bukan selalu data hilang.** Pada `Glucose`, `BloodPressure`,
+  `SkinThickness`, `Insulin`, dan `BMI`, nilai 0 berarti "tidak diukur" dan
+  diganti dengan median. `Pregnancies = 0` dibiarkan karena memang nilai nyata.
+- **Median hanya dihitung dari data latih.** Jika dihitung dari seluruh data,
+  informasi dari data uji ikut terpakai saat latihan (*data leakage*) sehingga
+  akurasi menjadi terlalu optimistis.
+- **Dua konfigurasi fitur dibandingkan:** 8 fitur (semua) vs 6 fitur (tanpa
+  `Insulin` dan `SkinThickness`). Pemenang dipilih dari F1 pada data validation.
+- **Pembagian data:** 70% latih, 15% validation, 15% uji, stratified.
+- **Metrik utama:** F1 untuk kelas Diabetik, karena kelas tidak seimbang.
+- **Hyperparameter:**
+  - Decision Tree — `max_depth=4`, `min_samples_leaf=10`, `class_weight="balanced"`
+  - Random Forest — `n_estimators=200`, `max_depth=8`, `min_samples_leaf=5`,
+    `class_weight="balanced"`
+
+## Hasil
+
+Dihitung oleh `python src/train.py` pada data uji (15%, 116 baris):
+
+| Konfigurasi | Model | Accuracy | F1 Diabetik | F1 Macro |
+|---|---|---|---|---|
+| 6 fitur | Decision Tree | 76.7% | 0.703 | 0.756 |
+| **6 fitur** | **Random Forest** | **78.5%** | **0.699** | **0.766** |
+| 8 fitur | Decision Tree | 75.9% | 0.689 | 0.746 |
+| 8 fitur | Random Forest | 77.6% | 0.705 | 0.762 |
+
+**Temuan:** konfigurasi **6 fitur** memperoleh F1 validation tertinggi sehingga
+dipakai sebagai default aplikasi. Kolom `Insulin` hilang pada **48.7%** baris;
+setelah diimputasi median, hampir separuh nilai kolom tersebut menjadi sama,
+sehingga kemampuannya memisahkan kelas praktis hilang. Informasi dari Glukosa
+dan BMI ternyata sudah cukup — menambah dua kolom yang sebagian besar berisi
+median justru tidak menolong.
+
+**Catatan jujur:** model Decision Tree cenderung mengeluarkan probabilitas yang
+sama (±62%) untuk banyak kombinasi input karena pohon hanya punya 13 daun.
+Random Forest lebih halus perubahannya. Kedua hasil tetap ditampilkan agar
+perbedaan karakter kedua algoritma terlihat.
 
 ## Cara Menjalankan Lokal
 
 Gunakan Python 3.12–3.14. **Python 3.15 belum didukung** karena wheel
-scikit-learn/streamlit belum tersedia.
+scikit-learn/streamlit belum tersedia untuk versi tersebut.
 
 ```powershell
 # 1. buat virtual environment
@@ -65,53 +152,26 @@ Menjalankan tes:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Cara Deploy ke Streamlit Community Cloud
+## Deploy ke Streamlit Community Cloud
 
-1. **Latih ulang model di Python 3.12** (mesin Cloud memakai 3.12). Artefak
-   `.joblib` terikat versi library, jadi kalau Cloud memakai versi lain
-   `joblib.load` bisa gagal. Pasang `requirements.txt` di venv 3.12, jalankan
-   `python src/train.py`, lalu commit ulang `models/`.
-2. Push seluruh repo ke GitHub — **termasuk** `models/diabetes_models.joblib`
+Aplikasi **tidak melatih ulang** saat berjalan — ia hanya memuat artefak model
+yang sudah di-commit. Karena itu versi Python di Cloud harus kompatibel dengan
+artefak `.joblib`.
+
+1. Push seluruh repo ke GitHub, **termasuk** `models/diabetes_models.joblib`
    dan `models/metrics.json` (sekitar 2,5 MB).
-3. Buka <https://share.streamlit.io>, pilih repo, isi:
+2. Buka <https://share.streamlit.io>, pilih repo, lalu isi:
    - **Main file path:** `app.py`
-   - **Python version:** 3.12
-4. Deploy.
+   - **Python version:** samakan dengan versi saat model dilatih
+     (artefak ini dibuat dengan Python 3.14 dan scikit-learn 1.9.1)
+3. Deploy.
 
-Aplikasi **tidak melatih ulang** saat berjalan; ia hanya memuat artefak yang
-sudah di-commit. Kalau artefak hilang, muncul pesan
-`Model belum tersedia. Jalankan: python src/train.py`.
-
-## Catatan Metodologi
-
-- **Nilai 0 bukan selalu data hilang.** Pada `Glucose`, `BloodPressure`,
-  `SkinThickness`, `Insulin`, dan `BMI`, nilai 0 berarti "tidak diukur".
-  Nilai itu diganti median. `Pregnancies = 0` dibiarkan karena memang nilai nyata.
-- **Median hanya dihitung dari data latih.** Kalau dihitung dari seluruh data,
-  informasi data uji bocor ke proses latihan dan akurasi jadi terlalu optimistis.
-- **Dua konfigurasi fitur dibandingkan:** 8 fitur (semua) vs 6 fitur (tanpa
-  `Insulin` dan `SkinThickness`). Pemenang dipilih dari F1 validation.
-- **Split:** 70% latih, 15% validation, 15% uji, stratified.
-- **Metrik utama:** F1 kelas Diabetik, karena kelas tidak seimbang.
-
-## Hasil
-
-Dihitung oleh `python src/train.py` pada data uji (15%, 116 baris):
-
-| Konfigurasi | Model | Accuracy | F1 Diabetik | F1 Macro |
-|---|---|---|---|---|
-| 6 fitur | Decision Tree | 76.7% | 0.703 | 0.756 |
-| 6 fitur | Random Forest | 78.5% | 0.699 | 0.766 |
-| 8 fitur | Decision Tree | 75.9% | 0.689 | 0.746 |
-| 8 fitur | Random Forest | 77.6% | 0.705 | 0.762 |
-
-**Temuan:** konfigurasi **6 fitur** memiliki F1 validation lebih tinggi.
-`Insulin` hilang pada 48.7% baris; setelah diimputasi median, hampir separuh
-kolom itu bernilai sama, sehingga daya pisahnya hilang. Informasi yang
-tersisa di Glukosa dan BMI sudah cukup — menambah dua kolom yang sebagian
-besar karangan median justru tidak menolong.
+Jika artefak model hilang, aplikasi menampilkan pesan
+`Model belum tersedia. Jalankan: python src/train.py` — bukan error mentah.
 
 ## Disclaimer
 
-`Hasil ini bukan diagnosis medis.` Aplikasi ini dibuat untuk keperluan
-akademik, bukan alat bantu diagnosis.
+`Hasil ini bukan diagnosis medis.`
+
+Aplikasi ini dibuat untuk keperluan akademik dan demonstrasi algoritma, bukan
+alat bantu diagnosis. Konsultasikan kondisi kesehatan kepada tenaga medis.
