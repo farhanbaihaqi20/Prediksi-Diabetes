@@ -1,6 +1,4 @@
 # tests/test_predict.py
-import warnings
-
 import pytest
 
 from src.model_store import load_models
@@ -12,14 +10,19 @@ def artifacts():
     return load_models()
 
 
+def test_predict_does_not_emit_warnings(artifacts):
+    import warnings as _warnings
+
+    vals = artifacts["example_row"]
+    with _warnings.catch_warnings(record=True) as caught:
+        _warnings.simplefilter("always")
+        predict_both(artifacts, vals, "8")
+    assert [str(w.message) for w in caught] == []
+
+
 def test_predict_returns_both_models(artifacts):
-    # The individually fitted trees inside the forest were trained on arrays,
-    # so per-tree voting is the one place sklearn warns. Keep it silent and
-    # keep the assertion, rather than swallowing warnings everywhere.
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)
-        vals = artifacts["example_row"]
-        out = predict_both(artifacts, vals, "8")
+    vals = artifacts["example_row"]
+    out = predict_both(artifacts, vals, "8")
     assert set(out) == {"dt", "rf", "agreement"}
     assert out["dt"]["label"] in ("Diabetik", "Non-Diabetik")
     assert out["rf"]["label"] in ("Diabetik", "Non-Diabetik")
@@ -29,9 +32,7 @@ def test_predict_returns_both_models(artifacts):
 
 
 def test_eight_config_path_is_non_empty(artifacts):
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)
-        out = predict_both(artifacts, artifacts["example_row"], "8")
+    out = predict_both(artifacts, artifacts["example_row"], "8")
     assert len(out["dt"]["path"]) >= 1
     assert out["dt"]["path"][-1]["kelas_akhir"] in ("Diabetik", "Non-Diabetik")
 
@@ -45,9 +46,7 @@ def test_none_values_become_train_medians(artifacts):
 
 def test_impossible_values_do_not_crash(artifacts):
     vals = {k: 0 for k in artifacts["features"]["8"]}
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)
-        out = predict_both(artifacts, vals, "8")
+    out = predict_both(artifacts, vals, "8")
     assert out["dt"]["label"] in ("Diabetik", "Non-Diabetik")
     assert not out["rf"]["prob_diabetik"] != out["rf"]["prob_diabetik"]  # not NaN
 

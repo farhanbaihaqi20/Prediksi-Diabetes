@@ -1,6 +1,8 @@
 """Prediction service: prepares one row and scores both models."""
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 import pandas as pd
 
@@ -29,7 +31,13 @@ def _prob_diabetik(model, X) -> float:
 
 
 def _votes(model, X) -> int:
-    return int(sum(1 for est in model.estimators_ if est.predict(X)[0] == 1))
+    # Each fitted tree inside the forest was trained without feature names,
+    # so predicting them individually emits one sklearn warning per tree.
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore", message="X has feature names", category=UserWarning
+        )
+        return int(sum(1 for est in model.estimators_ if est.predict(X)[0] == 1))
 
 
 def predict_both(artifacts: dict, values: dict, config: str) -> dict:

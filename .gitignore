@@ -2,4 +2,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-.superpowers/
+.superpowers/*.log
+st.log
+st.err.log
