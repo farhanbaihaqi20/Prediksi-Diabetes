@@ -1,7 +1,33 @@
 .venv/
+venv/
+env/
+ENV/
 __pycache__/
 *.pyc
 .pytest_cache/
 .superpowers/*.log
+*.log
 st.log
 st.err.log
+
+# Coverage
+.coverage
+htmlcov/
+coverage.xml
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Notebook
+.ipynb_checkpoints/
+
+# File sementara
+probe_*.py
+scratch/
+
+# Jangan pernah di-push
+.streamlit/secrets.toml
