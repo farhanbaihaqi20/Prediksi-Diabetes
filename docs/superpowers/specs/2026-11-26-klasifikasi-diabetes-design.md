@@ -1,4 +1,4 @@
-# Klasifikasi Diabetes: Decision Tree vs Random Forest — Design
+# Klasifikasi Diabetes: Decision Tree vs Random Forest - Design
 
 Tanggal: 2026-11-26
 Ukuran proyek: project (satu aplikasi, satu model, satu deploy)
@@ -10,7 +10,7 @@ Decision Tree dan Random Forest menggunakan Python, lalu dideploy ke Streamlit.
 Dataset: Pima Indians Diabetes Database (Kaggle), 768 baris, 8 fitur, 1 label.
 
 Tujuan praktisnya: demo di depan dosen yang menunjukkan bahwa algoritmanya
-benar-benar dipahami — bukan cuma `model.fit()` lalu menampilkan akurasi.
+benar-benar dipahami - bukan cuma `model.fit()` lalu menampilkan akurasi.
 Aplikasi harus jalan di Streamlit Community Cloud, dan kode diserahkan ke
 repo GitHub untuk dideploy manual oleh mahasiswa.
 
@@ -35,7 +35,7 @@ tree, dan evaluasi yang transparan soal kualitas data.
 - Bukan alat diagnosis medis. Tidak ada penyimpanan data pasien.
 - Tidak ada database, login, atau backend.
 - Tidak ada data sintetis / imputasi buatan sebagai bagian dari model utama.
-- Tidak ada hyperparameter tuning berat (grid search besar) — cukup baseline
+- Tidak ada hyperparameter tuning berat (grid search besar) - cukup baseline
   + random search ringan agar waktu training wajar.
 
 ## Anti-goals (dianggap gagal walau teknisnya jalan)
@@ -48,7 +48,7 @@ tree, dan evaluasi yang transparan soal kualitas data.
 ## Batasan (constraints)
 
 - Python target: 3.11 / 3.12 (Streamlit Cloud). Lingkungan lokal pengguna
-  3.15.1 belum punya scikit-learn/streamlit — perlu venv terpisah.
+  3.15.1 belum punya scikit-learn/streamlit - perlu venv terpisah.
 - Perlu `model.joblib` di-commit agar app start instan di Cloud.
 - Istilah: Bahasa Indonesia, istilah medis/teknis diberi padanan Inggris dalam
   kurung. Nama algoritma tetap Inggris.
@@ -159,7 +159,7 @@ projectakhir/
     └── test_pipeline.py       # cek imputasi, no-leak median, prediksi stabil
 ```
 
-## Tab 1 — Prediksi
+## Tab 1 - Prediksi
 
 Layout dua kolom: kiri form, kanan hasil.
 
@@ -186,10 +186,10 @@ Hasil (kanan):
   `Glukosa (Glucose) 148 > 127.5? -> Ya` / `└ BMI 33.6 > 30.85? -> Ya` /
   `  -> Diabetik`.
 - Jika kedua model berbeda hasil, tampil satu baris netral: "Kedua model memberi
-  hasil berbeda — bandingkan akurasi di tab Evaluasi Model."
+  hasil berbeda - bandingkan akurasi di tab Evaluasi Model."
 - Disclaimer wajib: "Hasil ini bukan diagnosis medis."
 
-## Tab 2 — Evaluasi Model
+## Tab 2 - Evaluasi Model
 
 Selalu tampil di atas: dua kartu metrik (RF Accuracy/F1, DT Accuracy/F1) dan
 tabel perbandingan 8 vs 6 fitur dengan penanda konfigurasi terpilih. Tabel
@@ -201,22 +201,22 @@ disimpan di session state sehingga Tab 1 dan Tab 2 konsisten.
 
 Expander:
 1. Perbandingan Fitur 8 vs 6 (tabel + bar chart F1).
-2. Confusion Matrix — toggle "Ternormalisasi / Jumlah asli", DT dan RF
+2. Confusion Matrix - toggle "Ternormalisasi / Jumlah asli", DT dan RF
    berdampingan, sumbu berlabel Diabetik / Non-Diabetik.
-3. Classification Report — precision/recall/F1 per kelas, dua model.
-4. Feature Importance — DT dan RF, diurutkan.
-5. Struktur Decision Tree — slider kedalaman 2–5, gambar via
+3. Classification Report - precision/recall/F1 per kelas, dua model.
+4. Feature Importance - DT dan RF, diurutkan.
+5. Struktur Decision Tree - slider kedalaman 2–5, gambar via
    `sklearn.tree.plot_tree` dirender ke matplotlib lalu `st.pyplot`.
-6. Hyperparameter & Cross-Validation — isi parameter, hasil 5-fold CV.
+6. Hyperparameter & Cross-Validation - isi parameter, hasil 5-fold CV.
 
-## Tab 3 — Data & Metode
+## Tab 3 - Data & Metode
 
 - Ringkasan dataset: 768 pasien, 268 Diabetik / 500 Non-Diabetik, rasio kelas.
 - Tabel masalah data: kolom, jumlah nilai 0, persen, tindakan (median /
   dibiarkan). Termasuk catatan bahwa Pregnancies=0 adalah nilai nyata.
 - Penjelasan pipeline 5 langkah, termasuk alasan median dari train split saja.
 - Penjelasan mengapa 6 fitur bisa menang (informasi Insulin hancur karena
-  imputasi) — ditulis sebagai temuan, bukan kegagalan.
+  imputasi) - ditulis sebagai temuan, bukan kegagalan.
 
 ## Cara verifikasi
 

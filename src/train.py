@@ -10,7 +10,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-# Allow "python src/train.py" — put the repo root on sys.path before src imports.
+# Allow "python src/train.py" - put the repo root on sys.path before src imports.
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

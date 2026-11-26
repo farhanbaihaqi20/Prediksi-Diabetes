@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
 from src.model_store import ArtifactMissingError, load_metrics, load_models  # noqa: E402
 
 st.set_page_config(
-    page_title="Prediksi Diabetes — Decision Tree vs Random Forest",
+    page_title="Prediksi Diabetes: Decision Tree vs Random Forest",
     page_icon="🩺",
     layout="wide",
 )
@@ -27,7 +27,7 @@ def _load_metrics():
     return load_metrics()
 
 
-st.title("🩺 Prediksi Diabetes — Decision Tree vs Random Forest")
+st.title("🩺 Prediksi Diabetes: Decision Tree vs Random Forest")
 st.caption(
     "Dataset Pima Indians Diabetes (768 pasien) · Tugas Akhir Matematika Diskrit · "
     "Data asli, tanpa data sintetis."

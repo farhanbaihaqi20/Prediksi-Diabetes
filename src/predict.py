@@ -18,7 +18,7 @@ def prepare_row(artifacts: dict, config: str, values: dict) -> pd.DataFrame:
     for column in cols:
         value = values.get(column)
         if value is None:
-            # "Saya tidak tahu" — fall back to the training median.
+            # "Saya tidak tahu" - fall back to the training median.
             row[column] = medians.get(column, 0.0)
         else:
             row[column] = float(value)

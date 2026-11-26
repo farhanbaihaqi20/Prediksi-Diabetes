@@ -1,4 +1,4 @@
-"""Tab 1 — Prediksi: two configs, two models, one tree path."""
+"""Tab 1 - Prediksi: two configs, two models, one tree path."""
 from __future__ import annotations
 
 import streamlit as st
@@ -10,8 +10,8 @@ from src.ui_components import (
 
 GROUPS = {"lab": "Hasil Laboratorium", "diri": "Data Diri"}
 CONFIG_LABELS = {
-    "6": "6 fitur — lebih ramping",
-    "8": "8 fitur — lengkap (Insulin, SkinThickness)",
+    "6": "6 fitur, lebih ramping",
+    "8": "8 fitur, lengkap (Insulin, SkinThickness)",
 }
 
 
@@ -159,5 +159,5 @@ def _render_result(artifacts: dict, values: dict, config: str) -> None:
             "pohon memprediksi Diabetes."
         )
     if not result["agreement"]:
-        st.info("Kedua model memberi hasil berbeda — bandingkan akurasi di tab "
+        st.info("Kedua model memberi hasil berbeda. Bandingkan akurasi di tab "
                 "Evaluasi Model.")

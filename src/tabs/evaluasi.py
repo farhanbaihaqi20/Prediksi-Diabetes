@@ -1,4 +1,4 @@
-﻿"""Tab 2 — Evaluasi Model: metric cards, 8-vs-6 comparison, expanders."""
+"""Tab 2 - Evaluasi Model: metric cards, 8-vs-6 comparison, expanders."""
 from __future__ import annotations
 
 import matplotlib
@@ -75,17 +75,17 @@ def render(artifacts: dict, metrics: dict, config: str, stale: bool = False) -> 
     st.markdown("#### Performa pada Testing Set")
     cols = st.columns(4)
     for i, key in enumerate(("dt", "rf")):
-        cols[i * 2].metric(f"{MODEL_NAMES[key]} — Accuracy", f"{test[key]['accuracy']:.1%}")
-        cols[i * 2 + 1].metric(f"{MODEL_NAMES[key]} — F1 Diabetik", f"{test[key]['f1_diabetik']:.3f}")
+        cols[i * 2].metric(f"{MODEL_NAMES[key]} (Accuracy)", f"{test[key]['accuracy']:.1%}")
+        cols[i * 2 + 1].metric(f"{MODEL_NAMES[key]} (F1 Diabetik)", f"{test[key]['f1_diabetik']:.3f}")
 
     st.markdown("#### Perbandingan Konfigurasi Fitur")
     st.dataframe(_comparison_table(metrics), hide_index=True, width="stretch")
-    st.caption("Validation Set — dasar pemilihan konfigurasi. Kartu di atas memakai "
+    st.caption("Validation Set menjadi dasar pemilihan konfigurasi. Kartu di atas memakai "
                "angka Testing Set.")
 
     predictions, y_test = _test_predictions(artifacts)
 
-    with st.expander("Perbandingan Fitur 8 vs 6 (Validation) — F1", expanded=False):
+    with st.expander("Perbandingan Fitur 8 vs 6 (Validation): F1", expanded=False):
         chart = pd.DataFrame({
             "Konfigurasi": [f"{c} fitur" for c in CONFIGS],
             "Decision Tree": [metrics["validation"][c]["dt"]["f1_diabetik"] for c in CONFIGS],

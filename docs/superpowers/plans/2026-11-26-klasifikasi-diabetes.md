@@ -4,7 +4,7 @@
 
 **Goal:** Build a Streamlit app that predicts diabetes risk from the Pima Indians dataset with two side-by-side models (Decision Tree and Random Forest), plus an evaluation tab and a data/method tab.
 
-**Architecture:** Training is offline (`src/train.py`) and writes two artifacts: `models/diabetes_models.joblib` (single source of truth: 2 models × 2 feature configs, features, train medians, fixed test indices) and `models/metrics.json` (all numbers for Tab 2, with an artifact hash). `app.py` only loads those artifacts — it never trains. UI strings are Indonesian; code identifiers are English.
+**Architecture:** Training is offline (`src/train.py`) and writes two artifacts: `models/diabetes_models.joblib` (single source of truth: 2 models × 2 feature configs, features, train medians, fixed test indices) and `models/metrics.json` (all numbers for Tab 2, with an artifact hash). `app.py` only loads those artifacts - it never trains. UI strings are Indonesian; code identifiers are English.
 
 **Tech Stack:** Python 3.14 venv (local), pandas, scikit-learn, matplotlib, joblib, streamlit, pytest.
 
@@ -97,7 +97,7 @@ def load_raw() -> pd.DataFrame
 def binary_counts(df: pd.DataFrame) -> dict[str, int]
 ```
 
-`binary_counts` maps `Outcome == 1` to `"Diabetik"`. Also create `pytest.ini` with `pythonpath = .` so `src` imports resolve, `.gitignore` (`.venv/`, `__pycache__/`, `.pytest_cache/`), and an empty `src/__init__.py`. Copy the CSV into `data/diabetes.csv` and commit it — the app must not download anything at runtime.
+`binary_counts` maps `Outcome == 1` to `"Diabetik"`. Also create `pytest.ini` with `pythonpath = .` so `src` imports resolve, `.gitignore` (`.venv/`, `__pycache__/`, `.pytest_cache/`), and an empty `src/__init__.py`. Copy the CSV into `data/diabetes.csv` and commit it - the app must not download anything at runtime.
 
 - [ ] **Step 5: Run test to verify it passes**
 
@@ -280,7 +280,7 @@ git commit -m "feat: evaluation helpers and decision-path extraction"
 - Consumes: `src.data.load_raw`, `src.preprocess.*`, `src.evaluate.*`.
 - Produces: `src.model_store.load_models() -> dict` and `src.model_store.load_metrics() -> tuple[dict, bool]` (second value = hash mismatch); `src.train.run(save: bool = True) -> dict` returning the same structure as the joblib; `src.model_store.artifact_hash(path: Path) -> str` (sha256 hexdigest, 16 chars).
 
-Joblib structure — later tasks rely on these exact keys:
+Joblib structure - later tasks rely on these exact keys:
 
 ```python
 {
@@ -298,7 +298,7 @@ Joblib structure — later tasks rely on these exact keys:
 }
 ```
 
-`metrics.json` keys: `artifact_hash`, `generated_at`, `validation` and `test` — each `{"6": {"dt": {...}, "rf": {...}}, "8": {...}}` with `accuracy`, `f1_diabetik`, `f1_macro`; plus `cv`: `{"6": {"dt": float, "rf": float}, "8": {...}}` (mean 5-fold CV F1 on train), `counts`, and `data_problems` (list of `{"kolom", "jumlah_nol", "persen", "tindakan"}`).
+`metrics.json` keys: `artifact_hash`, `generated_at`, `validation` and `test` - each `{"6": {"dt": {...}, "rf": {...}}, "8": {...}}` with `accuracy`, `f1_diabetik`, `f1_macro`; plus `cv`: `{"6": {"dt": float, "rf": float}, "8": {...}}` (mean 5-fold CV F1 on train), `counts`, and `data_problems` (list of `{"kolom", "jumlah_nol", "persen", "tindakan"}`).
 
 - [ ] **Step 1: Write the failing test**
 
@@ -486,7 +486,7 @@ git commit -m "feat: prediction service with per-tree votes and tree path"
 - Consumes: `src.predict` output shape, `metrics.json` shape.
 - Produces: `verdict_card_html(label: str, prob: float, model_name: str) -> str` (pure HTML string, testable); `VERDICT_COLORS: dict[str, str]` with exactly `{"Diabetik": ..., "Non-Diabetik": ...}`; `FIELD_SPECS: dict[str, dict]` mapping each of the 8 feature names to `{"label": "Glukosa (Glucose)", "min": .., "max": .., "default": .., "normal": "70–140 mg/dL", "step": .., "group": "lab"|"diri"}`; `DISCLAIMER: str` equal to the verbatim text from Global Constraints.
 
-Field spec values: `Glucose 0–200 step 1 default 117 normal "70–140 mg/dL"`; `BloodPressure 0–140 step 1 default 72 normal "60–90 mmHg"`; `BMI 0–70 step 0.1 default 32.0 normal "18.5–24.9"`; `Insulin 0–900 step 1 default 125 normal "16–166 µIU/mL"`; `SkinThickness 0–100 step 1 default 29 normal "10–40 mm"`; `Age 1–100 step 1 default 33 normal "—"`; `Pregnancies 0–17 step 1 default 3 normal "—"`; `DiabetesPedigreeFunction 0.0–2.5 step 0.001 default 0.47 normal "makin tinggi makin besar risiko"`.
+Field spec values: `Glucose 0–200 step 1 default 117 normal "70–140 mg/dL"`; `BloodPressure 0–140 step 1 default 72 normal "60–90 mmHg"`; `BMI 0–70 step 0.1 default 32.0 normal "18.5–24.9"`; `Insulin 0–900 step 1 default 125 normal "16–166 µIU/mL"`; `SkinThickness 0–100 step 1 default 29 normal "10–40 mm"`; `Age 1–100 step 1 default 33 normal " - "`; `Pregnancies 0–17 step 1 default 3 normal " - "`; `DiabetesPedigreeFunction 0.0–2.5 step 0.001 default 0.47 normal "makin tinggi makin besar risiko"`.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -526,7 +526,7 @@ Expected: FAIL, `No module named 'src.ui_components'`.
 
 - [ ] **Step 3: Implement `src/ui_components.py` and `.streamlit/config.toml`**
 
-`verdict_card_html` returns an inline-styled `<div>` (border, padding, large label, probability line, model name) using `VERDICT_COLORS` (`#1B7F79`-family for negative, `#B3261E`-family for positive) — no emoji dependency. Theme file sets `primaryColor`, `backgroundColor`, `secondaryBackgroundColor`, `font` in `[theme]`.
+`verdict_card_html` returns an inline-styled `<div>` (border, padding, large label, probability line, model name) using `VERDICT_COLORS` (`#1B7F79`-family for negative, `#B3261E`-family for positive) - no emoji dependency. Theme file sets `primaryColor`, `backgroundColor`, `secondaryBackgroundColor`, `font` in `[theme]`.
 
 - [ ] **Step 4: Run test to verify it passes**
 
@@ -542,7 +542,7 @@ git commit -m "feat: Indonesian field specs, verdict cards, medical theme"
 
 ---
 
-### Task 7: Tab 1 — Prediksi
+### Task 7: Tab 1 - Prediksi
 
 **Files:**
 - Create: `app.py` (header + tabs + tab 1), `src/tabs/prediksi.py`, `src/tabs/__init__.py`
@@ -597,11 +597,11 @@ Expected: FAIL, `app.py` does not exist.
 
 - [ ] **Step 3: Implement `app.py` and `src/tabs/prediksi.py`**
 
-`app.py`: `st.set_page_config(page_title="Prediksi Diabetes — Decision Tree vs Random Forest", layout="wide")`, a cached `@st.cache_resource` loader around `load_models()`, wrap it in `try/except ArtifactMissingError` showing the Indonesian message via `st.error` and `st.stop()`, then three `st.tabs`. Tab 1 renders the radio `key="config_selector"` seeded from `artifacts["default_config"]` and writes it to `st.session_state["config"]`.
+`app.py`: `st.set_page_config(page_title="Prediksi Diabetes - Decision Tree vs Random Forest", layout="wide")`, a cached `@st.cache_resource` loader around `load_models()`, wrap it in `try/except ArtifactMissingError` showing the Indonesian message via `st.error` and `st.stop()`, then three `st.tabs`. Tab 1 renders the radio `key="config_selector"` seeded from `artifacts["default_config"]` and writes it to `st.session_state["config"]`.
 
 Form: two `st.subheader` groups (`Hasil Laboratorium`, `Data Diri`); `FIELD_SPECS[feat]["group"]` decides placement; slider `key=f"in_{feat}"`, help text `Normal: {normal}`. For `Insulin` and `SkinThickness` (8-feature only) add `st.checkbox("Saya tidak tahu", key=f"unknown_{feat}")` → value `None`. Buttons: `st.form_submit_button("Prediksi")` and a plain `st.button("Isi contoh pasien")` that writes `artifacts["example_row"]` into `st.session_state` for each slider key and calls `st.rerun()`.
 
-Results: two `st.columns(2)`; left = Decision Tree card + path rendered as a `st.markdown` list (`Glukosa (Glucose) 148 > 127.5? → Ya`, indented `└`), right = Random Forest card + `X dari 200 pohon memprediksi Diabetes`. When `agreement` is False, add `st.info("Kedua model memberi hasil berbeda — bandingkan akurasi di tab Evaluasi Model.")`. Always end with `st.caption(DISCLAIMER)`.
+Results: two `st.columns(2)`; left = Decision Tree card + path rendered as a `st.markdown` list (`Glukosa (Glucose) 148 > 127.5? → Ya`, indented `└`), right = Random Forest card + `X dari 200 pohon memprediksi Diabetes`. When `agreement` is False, add `st.info("Kedua model memberi hasil berbeda - bandingkan akurasi di tab Evaluasi Model.")`. Always end with `st.caption(DISCLAIMER)`.
 
 - [ ] **Step 4: Run test to verify it passes**
 
@@ -621,7 +621,7 @@ git commit -m "feat: prediction tab with dual verdicts, tree path, example patie
 
 ---
 
-### Task 8: Tab 2 — Evaluasi Model
+### Task 8: Tab 2 - Evaluasi Model
 
 **Files:**
 - Create: `src/tabs/evaluasi.py`
@@ -641,16 +641,16 @@ Konfigurasi | DT Accuracy | DT F1 | RF Accuracy | RF F1 | Dipilih
 8 fitur     | ...         | ...   | ...         | ...   |
 ```
 
-Caption: `Validation Set — dasar pemilihan konfigurasi`. If `metrics` came back stale, show `st.warning("metrics.json tidak sinkron dengan model. Jalankan ulang: python src/train.py")` above everything.
+Caption: `Validation Set - dasar pemilihan konfigurasi`. If `metrics` came back stale, show `st.warning("metrics.json tidak sinkron dengan model. Jalankan ulang: python src/train.py")` above everything.
 
 - [ ] **Step 2: Build the six expanders**
 
-1. `Perbandingan Fitur 8 vs 6` — grouped bar chart of F1 (DT and RF) from `st.bar_chart` over a small DataFrame.
-2. `Confusion Matrix` — `st.radio("Tampilan", ["Ternormalisasi", "Jumlah asli"])`; two columns side by side; each draws `st.dataframe` of the 2×2 with index/columns labelled `Diabetik`/`Non-Diabetik` and a `st.caption` stating actual vs predicted axes. No seaborn.
-3. `Classification Report` — two `st.dataframe` from `report_dict` on the test split (recompute predictions from `artifacts["test_indices"]`).
-4. `Feature Importance` — two `st.bar_chart` from `feature_importance` with Indonesian field labels on the axis.
-5. `Struktur Decision Tree` — `st.slider("Kedalaman", 2, 5, 3)` + `sklearn.tree.plot_tree(..., max_depth=depth, feature_names=<labels>, class_names=["Non-Diabetik", "Diabetik"], filled=True, rounded=True, fontsize=7)` rendered via matplotlib into `st.pyplot` with `plt.close(fig)` afterwards to avoid leaks.
-6. `Hyperparameter & Cross-Validation` — `st.json(artifacts["hyperparams"])` plus a small table of `metrics["cv"]` labelled `5-Fold Cross-Validation (data latih)`.
+1. `Perbandingan Fitur 8 vs 6` - grouped bar chart of F1 (DT and RF) from `st.bar_chart` over a small DataFrame.
+2. `Confusion Matrix` - `st.radio("Tampilan", ["Ternormalisasi", "Jumlah asli"])`; two columns side by side; each draws `st.dataframe` of the 2×2 with index/columns labelled `Diabetik`/`Non-Diabetik` and a `st.caption` stating actual vs predicted axes. No seaborn.
+3. `Classification Report` - two `st.dataframe` from `report_dict` on the test split (recompute predictions from `artifacts["test_indices"]`).
+4. `Feature Importance` - two `st.bar_chart` from `feature_importance` with Indonesian field labels on the axis.
+5. `Struktur Decision Tree` - `st.slider("Kedalaman", 2, 5, 3)` + `sklearn.tree.plot_tree(..., max_depth=depth, feature_names=<labels>, class_names=["Non-Diabetik", "Diabetik"], filled=True, rounded=True, fontsize=7)` rendered via matplotlib into `st.pyplot` with `plt.close(fig)` afterwards to avoid leaks.
+6. `Hyperparameter & Cross-Validation` - `st.json(artifacts["hyperparams"])` plus a small table of `metrics["cv"]` labelled `5-Fold Cross-Validation (data latih)`.
 
 - [ ] **Step 3: Verify manually**
 
@@ -665,7 +665,7 @@ git commit -m "feat: evaluation tab with normalized confusion matrix and tree vi
 
 ---
 
-### Task 9: Tab 3 — Data & Metode
+### Task 9: Tab 3 - Data & Metode
 
 **Files:**
 - Create: `src/tabs/data_metode.py`
@@ -677,11 +677,11 @@ git commit -m "feat: evaluation tab with normalized confusion matrix and tree vi
 
 - [ ] **Step 1: Build the summary**
 
-Three `st.metric`: `Total Pasien 768`, `Diabetik 268`, `Non-Diabetik 500`, plus `st.caption("Rasio kelas 35% : 65% — data tidak seimbang, karena itu F1 dilaporkan bersama accuracy.")`.
+Three `st.metric`: `Total Pasien 768`, `Diabetik 268`, `Non-Diabetik 500`, plus `st.caption("Rasio kelas 35% : 65% - data tidak seimbang, karena itu F1 dilaporkan bersama accuracy.")`.
 
 - [ ] **Step 2: Build the data-problems table and method text**
 
-`st.dataframe` from `metrics["data_problems"]` with columns `Kolom | Nilai 0 | Persen | Tindakan`, plus an explicit row/note: `Pregnancies — 0 adalah nilai nyata (tidak hamil), tidak diimputasi.` Then `st.markdown` with five numbered pipeline steps: (1) muat 768 baris, (2) split stratified 70/15/15, (3) hitung median hanya dari data latih, (4) imputasi nilai 0 pada 5 kolom, (5) latih Decision Tree & Random Forest untuk 6 dan 8 fitur. Include the finding: `Insulin hilang pada 48.7% baris; imputasi median membuat hampir separuh kolom bernilai sama, sehingga informasi kolom itu praktis hilang — inilah alasan konfigurasi 6 fitur bisa menyamai 8 fitur.`
+`st.dataframe` from `metrics["data_problems"]` with columns `Kolom | Nilai 0 | Persen | Tindakan`, plus an explicit row/note: `Pregnancies - 0 adalah nilai nyata (tidak hamil), tidak diimputasi.` Then `st.markdown` with five numbered pipeline steps: (1) muat 768 baris, (2) split stratified 70/15/15, (3) hitung median hanya dari data latih, (4) imputasi nilai 0 pada 5 kolom, (5) latih Decision Tree & Random Forest untuk 6 dan 8 fitur. Include the finding: `Insulin hilang pada 48.7% baris; imputasi median membuat hampir separuh kolom bernilai sama, sehingga informasi kolom itu praktis hilang - inilah alasan konfigurasi 6 fitur bisa menyamai 8 fitur.`
 
 - [ ] **Step 3: Verify manually**
 

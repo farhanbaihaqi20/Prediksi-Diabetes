@@ -1,4 +1,4 @@
-# Prediksi Diabetes — Decision Tree vs Random Forest
+# Prediksi Diabetes: Decision Tree vs Random Forest
 
 Aplikasi web yang memprediksi risiko diabetes berdasarkan data pemeriksaan
 pasien, sekaligus membandingkan performa dua algoritma klasifikasi:
@@ -15,7 +15,7 @@ semester 3.
 |---|---|
 | **Mata Kuliah** | Matematika Diskrit |
 | **Dosen Pengampu** | Dr. Alamsyah, S.Si., M.Kom. |
-| **Tahun Akademik** | 2025/2026 — Semester 3 |
+| **Tahun Akademik** | 2025/2026 (Semester 3) |
 
 ### Anggota Kelompok 1
 
@@ -34,8 +34,8 @@ Dataset Pima Indians Diabetes berisi 768 catatan pemeriksaan pasien perempuan
 dengan 8 indikator medis dan satu label apakah pasien mengidap diabetes. Ada dua
 masalah klasik pada data ini:
 
-1. **Kelas tidak seimbang** — hanya 35% pasien berlabel Diabetik.
-2. **Nilai 0 sebagai data hilang** — beberapa kolom memakai angka 0 untuk
+1. **Kelas tidak seimbang:** hanya 35% pasien berlabel Diabetik.
+2. **Nilai 0 sebagai data hilang:** beberapa kolom memakai angka 0 untuk
    menandai pemeriksaan yang tidak dilakukan, sehingga tidak bisa dibiarkan
    dihitung sebagai nilai nyata.
 
@@ -45,7 +45,7 @@ lebih stabil), lalu memilih konfigurasi fitur terbaik secara terukur.
 
 ## Dataset
 
-**Pima Indians Diabetes Database** — <https://www.kaggle.com/datasets/mragpavank/diabetes>
+**Pima Indians Diabetes Database**: <https://www.kaggle.com/datasets/mragpavank/diabetes>
 
 , 768 baris pasien, 8 fitur, 1 label (`Outcome`).
 , 268 Diabetik (35%), 500 Non,Diabetik (65%).
@@ -100,8 +100,8 @@ projectakhir/
 , **Pembagian data:** 70% latih, 15% validation, 15% uji, stratified.
 , **Metrik utama:** F1 untuk kelas Diabetik, karena kelas tidak seimbang.
 , **Hyperparameter:**
-  , Decision Tree — `max_depth=4`, `min_samples_leaf=10`, `class_weight="balanced"`
-  , Random Forest — `n_estimators=200`, `max_depth=8`, `min_samples_leaf=5`,
+  - Decision Tree: `max_depth=4`, `min_samples_leaf=10`, `class_weight="balanced"`
+  - Random Forest: `n_estimators=200`, `max_depth=8`, `min_samples_leaf=5`,
     `class_weight="balanced"`
 
 ## Hasil
@@ -129,7 +129,7 @@ perbedaan karakter kedua algoritma terlihat.
 
 ## Cara Menjalankan Lokal
 
-Gunakan Python 3.12–3.14. **Python 3.15 belum didukung** karena wheel
+Gunakan Python 3.12 sampai 3.14. **Python 3.15 belum didukung** karena wheel
 scikit,learn/streamlit belum tersedia untuk versi tersebut.
 
 ```powershell

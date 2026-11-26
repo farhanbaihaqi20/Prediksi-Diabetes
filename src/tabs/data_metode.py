@@ -1,4 +1,4 @@
-﻿"""Tab 3 — Data & Metode: where the data came from and what was done to it."""
+"""Tab 3 - Data & Metode: where the data came from and what was done to it."""
 from __future__ import annotations
 
 import pandas as pd
@@ -25,15 +25,15 @@ SHORT_LABELS = {
 }
 
 PIPELINE = """
-1. **Muat data** — 768 baris, 8 fitur, 1 label (`Outcome`).
-2. **Pisahkan data** — 70% latih, 15% validation, 15% uji, stratified agar
+1. **Muat data.** 768 baris, 8 fitur, 1 label (`Outcome`).
+2. **Pisahkan data.** 70% latih, 15% validation, 15% uji, stratified agar
    rasio kelas tetap sama di ketiga bagian.
-3. **Hitung median** — hanya dari **data latih**. Kalau median dihitung dari
+3. **Hitung median,** hanya dari **data latih**. Kalau median dihitung dari
    seluruh data, informasi dari data uji "bocor" ke proses latihan dan akurasi
    menjadi terlalu optimistis.
-4. **Imputasi** — nilai `0` pada 5 kolom diganti median data latih.
+4. **Imputasi.** Nilai `0` pada 5 kolom diganti median data latih.
    `Pregnancies = 0` tidak diimputasi karena itu nilai nyata.
-5. **Latih** — Decision Tree dan Random Forest, masing-masing untuk
+5. **Latih.** Decision Tree dan Random Forest, masing-masing untuk
    konfigurasi 6 fitur dan 8 fitur.
 """
 
@@ -49,7 +49,7 @@ def render(artifacts: dict, metrics: dict) -> None:
     cols[2].metric("Non-Diabetik", f"{counts['Non-Diabetik']}")
     st.caption(
         f"Rasio kelas {counts['Diabetik'] / total:.0%} : "
-        f"{counts['Non-Diabetik'] / total:.0%} — tidak seimbang, karena itu "
+        f"{counts['Non-Diabetik'] / total:.0%}, sehingga tidak seimbang. Karena itu "
         "F1-Score dilaporkan bersama Accuracy."
     )
 
@@ -77,7 +77,7 @@ def render(artifacts: dict, metrics: dict) -> None:
     )
     st.caption(
         "Pada dataset Pima, `Pregnancies = 0` berarti benar-benar belum pernah "
-        "hamil — bukan data hilang, jadi dibiarkan."
+        "hamil berarti benar-benar belum pernah, jadi dibiarkan."
     )
 
     st.markdown("#### Pipeline Pengolahan")
@@ -90,7 +90,7 @@ def render(artifacts: dict, metrics: dict) -> None:
         "median, hampir separuh kolom itu bernilai sama persis, sehingga "
         "kemampuannya memisahkan kelas praktis hilang. Hasil percobaan "
         f"menunjukkan konfigurasi **{metrics['best_config']} fitur** justru "
-        "memperoleh F1 validation tertinggi — informasi yang tinggal di Glukosa "
+        "memperoleh F1 validation tertinggi. Informasi yang tinggal di Glukosa "
         "dan BMI sudah cukup."
     )
     st.caption("Tidak ada data sintetis atau nilai karangan pada proyek ini.")
