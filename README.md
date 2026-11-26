@@ -152,23 +152,6 @@ Menjalankan tes:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Deploy ke Streamlit Community Cloud
-
-Aplikasi **tidak melatih ulang** saat berjalan — ia hanya memuat artefak model
-yang sudah di-commit. Karena itu versi Python di Cloud harus kompatibel dengan
-artefak `.joblib`.
-
-1. Push seluruh repo ke GitHub, **termasuk** `models/diabetes_models.joblib`
-   dan `models/metrics.json` (sekitar 2,5 MB).
-2. Buka <https://share.streamlit.io>, pilih repo, lalu isi:
-   - **Main file path:** `app.py`
-   - **Python version:** samakan dengan versi saat model dilatih
-     (artefak ini dibuat dengan Python 3.14 dan scikit-learn 1.9.1)
-3. Deploy.
-
-Jika artefak model hilang, aplikasi menampilkan pesan
-`Model belum tersedia. Jalankan: python src/train.py` — bukan error mentah.
-
 ## Disclaimer
 
 `Hasil ini bukan diagnosis medis.`
