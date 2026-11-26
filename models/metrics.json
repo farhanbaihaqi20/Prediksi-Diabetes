@@ -1,0 +1,109 @@
+{
+  "artifact_hash": "df3b1acb257b7748",
+  "generated_at": "2026-11-26T16:19:12+00:00",
+  "validation": {
+    "6": {
+      "dt": {
+        "accuracy": 0.7304,
+        "f1_diabetik": 0.6931,
+        "f1_macro": 0.7264
+      },
+      "rf": {
+        "accuracy": 0.7565,
+        "f1_diabetik": 0.6957,
+        "f1_macro": 0.7464
+      }
+    },
+    "8": {
+      "dt": {
+        "accuracy": 0.713,
+        "f1_diabetik": 0.6733,
+        "f1_macro": 0.7087
+      },
+      "rf": {
+        "accuracy": 0.7304,
+        "f1_diabetik": 0.6667,
+        "f1_macro": 0.7202
+      }
+    }
+  },
+  "test": {
+    "6": {
+      "dt": {
+        "accuracy": 0.7672,
+        "f1_diabetik": 0.7033,
+        "f1_macro": 0.7559
+      },
+      "rf": {
+        "accuracy": 0.7845,
+        "f1_diabetik": 0.6988,
+        "f1_macro": 0.7655
+      }
+    },
+    "8": {
+      "dt": {
+        "accuracy": 0.7586,
+        "f1_diabetik": 0.6889,
+        "f1_macro": 0.7459
+      },
+      "rf": {
+        "accuracy": 0.7759,
+        "f1_diabetik": 0.7045,
+        "f1_macro": 0.762
+      }
+    }
+  },
+  "cv": {
+    "6": {
+      "dt": 0.6442,
+      "rf": 0.6781
+    },
+    "8": {
+      "dt": 0.6451,
+      "rf": 0.6875
+    }
+  },
+  "best_config": "6",
+  "counts": {
+    "Diabetik": 268,
+    "Non-Diabetik": 500
+  },
+  "data_problems": [
+    {
+      "kolom": "Glucose",
+      "jumlah_nol": 5,
+      "persen": 0.7,
+      "tindakan": "Median"
+    },
+    {
+      "kolom": "BloodPressure",
+      "jumlah_nol": 35,
+      "persen": 4.6,
+      "tindakan": "Median"
+    },
+    {
+      "kolom": "SkinThickness",
+      "jumlah_nol": 227,
+      "persen": 29.6,
+      "tindakan": "Median"
+    },
+    {
+      "kolom": "Insulin",
+      "jumlah_nol": 374,
+      "persen": 48.7,
+      "tindakan": "Median"
+    },
+    {
+      "kolom": "BMI",
+      "jumlah_nol": 11,
+      "persen": 1.4,
+      "tindakan": "Median"
+    },
+    {
+      "kolom": "Pregnancies",
+      "jumlah_nol": 111,
+      "persen": 14.5,
+      "tindakan": "Dibiarkan (0 nyata)"
+    }
+  ]
+}
