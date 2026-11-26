@@ -7,12 +7,12 @@ pasien, sekaligus membandingkan performa dua algoritma klasifikasi:
 Proyek ini dibuat untuk memenuhi **tugas akhir mata kuliah Matematika Diskrit**
 semester 3.
 
-,,,
+---
 
 ## Informasi Akademik
 
 | | |
-|,,,|,,,|
+|---|---|
 | **Mata Kuliah** | Matematika Diskrit |
 | **Dosen Pengampu** | Dr. Alamsyah, S.Si., M.Kom. |
 | **Tahun Akademik** | 2025/2026 — Semester 3 |
@@ -20,13 +20,13 @@ semester 3.
 ### Anggota Kelompok 1
 
 | No | Nama | NIM | Kontribusi Utama |
-|,,,|,,,|,,,|,,,|
-| 1 | Farhan Baihaqi | 2504130082 | Developer : arsitektur aplikasi, pipeline model, dan integrasi sistem |
-| 2 | M. Tamma Aqlika | 2504130021 | Co,Developer: pengolahan dataset, pelatihan dan evaluasi model |
-| 3 | Irfan Ariama | 2504130025 | Support  |
-| 4 | M. Rais Al Mubarak | 2504130145 | Support  |
+|---|---|---|---|
+| 1 | Farhan Baihaqi | 2504130082 | Developer: arsitektur aplikasi, pipeline model, dan integrasi sistem |
+| 2 | M. Tamma Aqlika | 2504130021 | Co-Developer: pengolahan dataset, pelatihan dan evaluasi model |
+| 3 | Irfan Ariama | 2504130025 | Support: penyusunan laporan akhir dan presentasi |
+| 4 | M. Rais Al Mubarak | 2504130145 | Support: penyusunan laporan akhir dan presentasi |
 
-,,,
+---
 
 ## Latar Belakang
 
@@ -56,7 +56,7 @@ lebih stabil), lalu memilih konfigurasi fitur terbaik secara terukur.
 Aplikasi terdiri dari tiga tab:
 
 | Tab | Isi |
-|,,,|,,,|
+|---|---|
 | **Prediksi** | Input data pasien; kedua model memprediksi berdampingan, lengkap dengan probabilitas dan jalur keputusan pohon |
 | **Evaluasi Model** | Confusion matrix, classification report, feature importance, dan struktur pohon |
 | **Data & Metode** | Ringkasan dataset, audit nilai 0, serta tahapan pengolahan data |
@@ -109,7 +109,7 @@ projectakhir/
 Dihitung oleh `python src/train.py` pada data uji (15%, 116 baris):
 
 | Konfigurasi | Model | Accuracy | F1 Diabetik | F1 Macro |
-|,,,|,,,|,,,|,,,|,,,|
+|---|---|---|---|---|
 | 6 fitur | Decision Tree | 76.7% | 0.703 | 0.756 |
 | **6 fitur** | **Random Forest** | **78.5%** | **0.699** | **0.766** |
 | 8 fitur | Decision Tree | 75.9% | 0.689 | 0.746 |
