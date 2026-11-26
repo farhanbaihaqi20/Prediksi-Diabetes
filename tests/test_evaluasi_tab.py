@@ -1,5 +1,6 @@
 # tests/test_evaluasi_tab.py
 import pandas as pd
+import pytest
 from streamlit.testing.v1 import AppTest
 
 from tests.conftest import app_path
@@ -58,3 +59,23 @@ def test_switching_to_eight_features_keeps_evaluation_working():
     labels = [m.label for m in at.metric]
     assert "Insulin (Insulin)" in [s.label for s in at.slider]
     assert len(labels) >= 4
+
+def test_recomputed_predictions_match_metrics_json():
+    """The CM/report are recomputed from the artifact; they must equal the
+    numbers stored in metrics.json, or the cards and the charts disagree."""
+    from sklearn.metrics import accuracy_score, f1_score
+
+    from src.model_store import load_metrics, load_models
+    from src.tabs.evaluasi import _test_predictions
+
+    artifacts = load_models()
+    metrics, _stale = load_metrics()
+    predictions, y_test = _test_predictions(artifacts)
+    for config in ("6", "8"):
+        for key in ("dt", "rf"):
+            pred = predictions[config][key]
+            stored = metrics["test"][config][key]
+            assert accuracy_score(y_test, pred) == pytest.approx(stored["accuracy"], abs=1e-4)
+            assert f1_score(y_test, pred, pos_label=1) == pytest.approx(
+                stored["f1_diabetik"], abs=1e-4
+            )

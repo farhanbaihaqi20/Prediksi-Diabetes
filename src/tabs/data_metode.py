@@ -61,7 +61,7 @@ def render(artifacts: dict, metrics: dict) -> None:
     st.dataframe(
         audit,
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         column_config={
             "Kolom": st.column_config.TextColumn("Kolom", width="medium"),
             "Nilai 0": st.column_config.NumberColumn("Nilai 0", width="small"),

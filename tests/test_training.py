@@ -11,8 +11,9 @@ from src.train import run
 
 @pytest.fixture(scope="module")
 def artifacts():
-    run(save=True)
-    return load_models()
+    # Train into memory only: a test run must not rewrite committed artifacts.
+    # test_metrics_match_joblib_hash verifies the committed pair on disk.
+    return run(save=False)
 
 
 def test_artifact_keys_and_shapes(artifacts):

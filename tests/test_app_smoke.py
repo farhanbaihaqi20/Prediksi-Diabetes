@@ -1,6 +1,7 @@
 # tests/test_app_smoke.py
 from streamlit.testing.v1 import AppTest
 
+from src.ui_components import VERDICT_TITLES
 from tests.conftest import app_path
 
 
@@ -35,19 +36,31 @@ def test_switching_config_changes_fields():
     assert not at.exception
 
 
-def test_disagreeing_models_show_neutral_line(monkeypatch):
-    import src.tabs.prediksi as prediksi
+# A real patient profile where the two models genuinely disagree on the
+# 6-feature config (DT predicts Diabetik, RF Non-Diabetik). No mocks here:
+# if the disagreement branch breaks, this test fails.
+DISAGREEING_ROW = {
+    "Glucose": 120, "BloodPressure": 70, "BMI": 30.0,
+    "Pregnancies": 2, "DiabetesPedigreeFunction": 0.5, "Age": 35,
+}
 
-    monkeypatch.setattr(
-        prediksi, "predict_both",
-        lambda *a, **k: {
-            "dt": {"label": "Diabetik", "prob_diabetik": 0.71, "path": []},
-            "rf": {"label": "Non-Diabetik", "prob_diabetik": 0.42,
-                   "votes_diabetik": 40, "n_estimators": 200},
-            "agreement": False,
-        },
-    )
+
+def test_disagreeing_models_show_neutral_line():
+    from src.model_store import load_models
+    from src.predict import predict_both
+
+    artifacts = load_models()
+    expected = predict_both(artifacts, DISAGREEING_ROW, "6")
+    assert expected["agreement"] is False, "fixture row no longer disagrees"
+
     at = _run()
+    for feature, value in DISAGREEING_ROW.items():
+        at.slider(key=f"in_{feature}").set_value(value)
     at.button[1].click().run()
+
     assert not at.exception
     assert any("Kedua model memberi hasil berbeda" in i.value for i in at.info)
+    text = "\n".join(md.value for md in at.markdown)
+    # Each card carries the verdict title for its own model's label.
+    assert VERDICT_TITLES[expected["dt"]["label"]] in text
+    assert VERDICT_TITLES[expected["rf"]["label"]] in text

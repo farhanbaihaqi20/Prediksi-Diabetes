@@ -36,17 +36,13 @@ def _comparison_table(metrics: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-@st.cache_data(show_spinner=False)
-def _test_predictions():
-    """Recompute test-set predictions so charts and reports stay in sync."""
+def _test_predictions(artifacts: dict) -> tuple[dict, pd.Series]:
+    """Use the artifacts already loaded by app.py, not a second disk read."""
+    results: dict[str, dict] = {}
     df = load_raw()
     y = df["Outcome"]
     train_idx, _, test_idx = split_indices(y)
     medians = compute_medians(df.loc[train_idx])
-    results = {}
-    from src.model_store import load_models
-
-    artifacts = load_models()
     for config in CONFIGS:
         cols = artifacts["features"][config]
         X = impute(df.loc[test_idx], medians)[cols]
@@ -87,7 +83,7 @@ def render(artifacts: dict, metrics: dict, config: str, stale: bool = False) -> 
     st.caption("Validation Set — dasar pemilihan konfigurasi. Kartu di atas memakai "
                "angka Testing Set.")
 
-    predictions, y_test = _test_predictions()
+    predictions, y_test = _test_predictions(artifacts)
 
     with st.expander("Perbandingan Fitur 8 vs 6 (Validation) — F1", expanded=False):
         chart = pd.DataFrame({
